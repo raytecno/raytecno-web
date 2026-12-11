@@ -1,0 +1,787 @@
+---
+/**
+ * Landing: Software para compro oro
+ * URL: /es/software-compro-oro (solo castellano)
+ *
+ * Objetivo SEO (Diciembre 2026, datos de Search Console): búsquedas que ya
+ * daban impresiones sin página propia: "erp compra venta oro" (pos. 43),
+ * "software compro oro", "software de gestión compro oro", "programa para
+ * tiendas de compro oro" y "software empeños".
+ *
+ * REGLAS DE CONTENIDO: esta página solo afirma lo que hace hoy el módulo
+ * «Compra de oro, metales y piedras» de RayGold (TPV de tienda + lotes en el
+ * ERP). Antes de añadir nada, comprobarlo en la aplicación.
+ * - El libro-registro y la comunicación a la Policía son impresos (papel/PDF):
+ *   NO hay envío telemático. No afirmarlo.
+ * - NO hay empeños ni préstamos con prenda: se dice claramente en la FAQ.
+ * - No se menciona báscula conectada, firma en monitor del cliente ni REBU:
+ *   existen pero no están probados en real o dependen de la asesoría.
+ * - Los plazos y límites se describen como parámetros configurables, no como
+ *   asesoramiento legal.
+ * - Resto de reglas de la web: 36 años (desde 1990), sin nombres de
+ *   competidores, RayGold NO es un CAD.
+ * Estilos copiados de programa-gestion-joyeria.astro (solo tokens --rg-).
+ */
+import Layout from "@/layouts/Layout.astro";
+import { type Lang, getPageUrl } from "@/config/pages";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "es" } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+
+const contactoUrl = getPageUrl("contacto", lang);
+const preciosUrl = getPageUrl("precios", lang);
+const erpJoyeriaUrl = "/es/erp-joyeria";
+const programaUrl = "/es/programa-gestion-joyeria";
+
+const PAGE_URL = "https://www.raytecno.es/es/software-compro-oro";
+
+// Recorrido de una compra, de la tienda al refinador.
+const pasos = [
+  {
+    n: "1",
+    titulo: "Identificas al vendedor",
+    texto: "DNI, NIE o pasaporte, domicilio y fecha de nacimiento, con la foto del documento y la firma en pantalla. El programa no deja cerrar la compra si falta algún dato o el vendedor es menor de edad.",
+  },
+  {
+    n: "2",
+    titulo: "Pesas y valoras cada pieza",
+    texto: "Material, kilates, peso bruto y peso neto sin piedras, prueba realizada (ácido, XRF o contraste) y foto de la pieza. El importe sale de la cotización del día para ese kilate.",
+  },
+  {
+    n: "3",
+    titulo: "Pagas e imprimes el contrato",
+    texto: "Contrato de compraventa en A4 con tres ejemplares (vendedor, establecimiento y Policía) y resguardo en la impresora de tickets. Se guarda una copia en PDF.",
+  },
+  {
+    n: "4",
+    titulo: "Retención y libro-registro",
+    texto: "La compra queda retenida los días que tengas configurados (15 por defecto) y se libera sola al vencer el plazo. El libro-registro se imprime listo para entregar.",
+  },
+  {
+    n: "5",
+    titulo: "Lote al refinador",
+    texto: "Las piezas liberadas se agrupan en lotes por metal y kilate. Al volver del refinador anotas la ley ensayada, el fino recuperado, la merma y la liquidación.",
+  },
+];
+
+// FAQ: mismo texto en el schema y en la página.
+const faqs = [
+  {
+    q: "¿Qué es un software para compro oro?",
+    a: "Es un programa de gestión pensado para los establecimientos que compran oro, plata y joyas usadas a particulares. Además de la caja y el stock, registra la identificación de cada vendedor, valora las piezas según su peso, sus kilates y la cotización del día, imprime el contrato de compraventa y el libro-registro, controla el plazo de retención de las piezas y sigue los lotes que se envían a fundir o refinar.",
+  },
+  {
+    q: "¿Cómo calcula RayGold el precio de compra del oro?",
+    a: "RayGold mantiene una tabla de cotizaciones por metal y por kilate, con precio de compra y precio de venta, que se actualiza cada día de forma automática. Al pesar una pieza, el programa aplica el precio de compra de su kilate al peso neto. Si quieres pagar un precio distinto al de la tabla, tiene que autorizarlo la persona encargada con su código.",
+  },
+  {
+    q: "¿Qué documentos imprime en cada compra?",
+    a: "Un contrato de compraventa en A4 con tres ejemplares (vendedor, establecimiento y Policía), un resguardo para la impresora de tickets y el libro-registro de las compras del periodo. Los documentos están disponibles en castellano, catalán, inglés y francés, y se guarda una copia en PDF de cada uno.",
+  },
+  {
+    q: "¿Envía las compras a la Policía de forma telemática?",
+    a: "No. RayGold prepara el libro-registro y el ejemplar del contrato para la Policía listos para imprimir y entregar, y anota la fecha de comunicación para contar el plazo de retención. No hace envíos telemáticos a los cuerpos policiales.",
+  },
+  {
+    q: "¿Controla el plazo de retención de las piezas?",
+    a: "Sí. Desde que comunicas la compra, cada pieza queda retenida el número de días que tengas configurado (15 por defecto) y pasa sola a liberada cuando vence el plazo. Mientras está retenida no se puede fundir ni vender. Los días de retención y de aviso previo a la fundición son parámetros que ajustas con tu asesoría.",
+  },
+  {
+    q: "¿Limita los pagos en efectivo?",
+    a: "Sí. El programa bloquea el pago en efectivo a partir del importe máximo que tengas configurado (1.000 € por defecto) y avisa cuando el vendedor se declara persona con responsabilidad pública. La identificación completa del vendedor es obligatoria en todas las compras, sea cual sea el importe.",
+  },
+  {
+    q: "¿RayGold gestiona empeños o préstamos con prenda?",
+    a: "No. RayGold gestiona la compra de metal y joyas a particulares, pero no tiene empeños: no calcula intereses ni vencimientos ni emite papeletas de empeño. Lo que sí permite es que el vendedor recupere su pieza mientras dura el plazo de retención.",
+  },
+  {
+    q: "¿Sirve para una joyería que solo compra oro de vez en cuando?",
+    a: "Sí. La compra de oro es una opción más del punto de venta de la tienda, así que una joyería puede vender, hacer arreglos y comprar oro a particulares desde el mismo programa. Si tienes varias tiendas, cada una envía sus bolsas a la central con un albarán y la central las pesa al recibirlas.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a },
+  })),
+};
+
+// La entidad SoftwareApplication la emite SEO.astro (type="product") dentro
+// de su @graph; aquí no se declara otra para no duplicarla.
+
+const alternateUrls = [{ lang: "es" as Lang, url: "/es/software-compro-oro" }];
+---
+
+<Layout
+  title="Software para compro oro: compra de oro a particulares | RayGold"
+  description="Software de gestión para compro oro y joyerías que compran metal: identificación del vendedor, precio por kilates y cotización del día, contrato, libro-registro, retención y lotes para refinar."
+  keywords={[
+    "software compro oro",
+    "programa compro oro",
+    "software de gestión compro oro",
+    "programa para tiendas de compro oro",
+    "ERP compra venta oro",
+    "software compra de oro",
+    "libro registro compro oro",
+    "RayGold",
+  ]}
+  lang="es"
+  type="product"
+  alternateUrls={alternateUrls}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <article class="landing-compro-oro">
+
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badges">
+            <span class="badge badge-primary">Software para compro oro</span>
+            <span class="badge badge-secondary">Compra de oro, plata y joyas usadas</span>
+          </div>
+          <h1>Software para compro oro y compraventa de metales preciosos</h1>
+          <p class="hero-lead">
+            RayGold es el <strong>programa de gestión para compro oro</strong> y para joyerías que compran metal a particulares: identifica al vendedor, valora cada pieza por su peso, sus kilates y la cotización del día, imprime el contrato y el libro-registro, controla la retención y sigue el lote hasta el refinador.
+          </p>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-num">36</span>
+              <span class="stat-label">años con joyerías</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">3</span>
+              <span class="stat-label">ejemplares del contrato</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">5</span>
+              <span class="stat-label">pasos, de la compra al refinador</span>
+            </div>
+          </div>
+          <div class="hero-ctas">
+            <a href={contactoUrl} class="cta-primary">Solicitar demostración</a>
+            <a href={preciosUrl} class="cta-secondary">Ver precios</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUÉ HACE -->
+    <section class="que-es">
+      <div class="container">
+        <h2>¿Qué hace un software para compro oro?</h2>
+        <p>
+          Comprar oro a un particular no es una compra normal: hay que identificar a quien vende, dejar constancia de cada pieza, pagar según la ley del metal y la cotización de ese día, guardar las piezas un plazo antes de fundirlas y poder enseñar el registro cuando lo pidan. Un <strong>programa para tiendas de compro oro</strong> tiene que hacer todo eso sin que el mostrador se pare. En RayGold la compra de oro es una opción más del punto de venta de la tienda.
+        </p>
+
+        <div class="pilares-grid">
+          <article class="pilar">
+            <div class="pilar-icon">🪪</div>
+            <h3>Vendedor identificado</h3>
+            <ul>
+              <li>DNI, NIE o pasaporte, domicilio y fecha de nacimiento</li>
+              <li>Foto del documento y firma en pantalla</li>
+              <li>Consentimiento de protección de datos</li>
+              <li>No admite compras a menores de edad</li>
+            </ul>
+          </article>
+
+          <article class="pilar">
+            <div class="pilar-icon">⚖️</div>
+            <h3>Precio por kilates y cotización</h3>
+            <ul>
+              <li>Oro, plata y platino por kilate o ley</li>
+              <li>Peso bruto y peso neto sin piedras</li>
+              <li>Cotización del día actualizada sola</li>
+              <li>Precio fuera de tabla solo con autorización</li>
+            </ul>
+          </article>
+
+          <article class="pilar">
+            <div class="pilar-icon">📄</div>
+            <h3>Contrato y libro-registro</h3>
+            <ul>
+              <li>Contrato en A4 con tres ejemplares</li>
+              <li>Resguardo en la impresora de tickets</li>
+              <li>Libro-registro listo para imprimir</li>
+              <li>Copia en PDF de cada documento</li>
+            </ul>
+          </article>
+
+          <article class="pilar">
+            <div class="pilar-icon">🔥</div>
+            <h3>Retención y lotes para refinar</h3>
+            <ul>
+              <li>Plazo de retención con liberación automática</li>
+              <li>Lotes por metal y kilate</li>
+              <li>Ley ensayada, fino recuperado y merma</li>
+              <li>Liquidación y coste del refinado</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RECORRIDO -->
+    <section class="paises">
+      <div class="container">
+        <h2>Una compra de oro, paso a paso</h2>
+        <p class="lead">
+          Así sigue RayGold una pieza desde que entra por el mostrador hasta que vuelve convertida en metal fino:
+        </p>
+        <div class="paises-grid">
+          {pasos.map((p) => (
+            <article class="pais">
+              <h3>{p.n}. {p.titulo}</h3>
+              <p>{p.texto}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PARA QUIÉN -->
+    <section class="para-quien">
+      <div class="container">
+        <h2>Para compro oro y para joyerías que compran metal</h2>
+        <div class="comparativa">
+          <table>
+            <thead>
+              <tr>
+                <th>Tu negocio</th>
+                <th>Qué usa de RayGold</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tienda de compro oro</td>
+                <td>Compras a particulares, contrato, libro-registro, retención y lotes al refinador</td>
+              </tr>
+              <tr>
+                <td>Joyería que también compra oro</td>
+                <td>Lo anterior, más ventas, stock, arreglos y facturación en el mismo programa</td>
+              </tr>
+              <tr>
+                <td>Cadena con varias tiendas</td>
+                <td>Cada tienda envía sus bolsas a la central con albarán, y la central las pesa al recibirlas</td>
+              </tr>
+              <tr>
+                <td>Fabricante que recupera metal</td>
+                <td>El fino recuperado entra en el stock de metal y en la cuenta con el refinador</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Las piezas liberadas que no quieras fundir se pueden pasar a la venta como artículo usado. Y si además fabricas o tienes tiendas, tienes más detalle en
+          <a href={erpJoyeriaUrl}>ERP para joyería</a> y en <a href={programaUrl}>software de gestión para joyerías</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="faq">
+      <div class="container">
+        <h2>Preguntas frecuentes sobre software para compro oro</h2>
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary><h3>{f.q}</h3></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- 6. CTA -->
+    <section class="cta-final">
+      <div class="container">
+        <h2>Mira una compra de oro completa en RayGold</h2>
+        <p>
+          En una videollamada de 30 minutos hacemos contigo una compra de principio a fin: vendedor, piezas, contrato, retención y lote al refinador.
+        </p>
+        <a href={contactoUrl} class="cta-primary cta-large">Solicitar demostración gratuita</a>
+      </div>
+    </section>
+
+  </article>
+</Layout>
+
+<style>
+  /* ── Variables locales, dentro de la landing (nunca en :root) ─────────── */
+  .landing-compro-oro {
+    --ok: #1f7a4d;
+    --ok-soft: rgba(31, 122, 77, 0.1);
+    --card-r: 14px;
+
+    background: var(--rg-bg);
+    color: var(--rg-ink);
+    line-height: 1.7;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  :global([data-theme="oscuro"]) .landing-compro-oro {
+    --ok: #4ade80;
+    --ok-soft: rgba(74, 222, 128, 0.12);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── Secciones ──────────────────────────────────────────────────────── */
+  section {
+    padding: 4.5rem 0;
+  }
+
+  section h2 {
+    font-family: var(--rg-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    color: var(--rg-ink);
+  }
+
+  section p strong {
+    color: var(--rg-ink);
+    font-weight: 600;
+  }
+
+  /* ── Hero ───────────────────────────────────────────────────────────── */
+  .hero {
+    background: var(--rg-bg);
+    padding: 8rem 0 4rem;
+    border-bottom: 1px solid var(--rg-line);
+  }
+
+  .hero-content {
+    max-width: 52rem;
+  }
+
+  .hero h1 {
+    font-family: var(--rg-display);
+    font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--rg-ink);
+    margin: 1.25rem 0 1.5rem;
+  }
+
+  .hero-lead {
+    font-size: 1.15rem;
+    color: var(--rg-soft);
+    max-width: 44rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .badge-primary {
+    background: var(--rg-accent-soft);
+    color: var(--rg-accent);
+    border: 1px solid color-mix(in srgb, var(--rg-accent) 35%, transparent);
+  }
+
+  .badge-secondary {
+    background: var(--ok-soft);
+    color: var(--ok);
+    border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.75rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rg-line);
+    border-bottom: 1px solid var(--rg-line);
+    margin-bottom: 2rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-family: var(--rg-display);
+    font-size: 2.1rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--rg-ink);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--rg-faint);
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .cta-primary {
+    display: inline-block;
+    padding: 0.9rem 1.6rem;
+    background: var(--rg-ink);
+    color: var(--rg-on-ink);
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .cta-primary:hover {
+    background: var(--rg-accent);
+    color: var(--rg-on-ink);
+  }
+
+  .cta-secondary {
+    display: inline-block;
+    padding: 0.9rem 1.6rem;
+    background: transparent;
+    color: var(--rg-ink);
+    border: 1px solid var(--rg-line);
+    border-radius: 999px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .cta-secondary:hover {
+    border-color: var(--rg-accent);
+    background: var(--rg-accent-soft);
+  }
+
+  /* ── Qué es ─────────────────────────────────────────────────────────── */
+  .que-es p,
+  .pilares .lead {
+    font-size: 1.05rem;
+    color: var(--rg-soft);
+    max-width: 48rem;
+    margin-bottom: 1rem;
+  }
+
+  /* ── Pilares ────────────────────────────────────────────────────────── */
+  .pilares {
+    background: var(--rg-sup2);
+  }
+
+  .pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .pilar {
+    background: var(--rg-panel);
+    border-radius: var(--card-r);
+    padding: 2rem;
+    border: 1px solid var(--rg-line);
+    transition: border-color 0.2s;
+  }
+
+  .pilar:hover {
+    border-color: var(--rg-accent);
+  }
+
+  .pilar-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: var(--rg-accent-soft);
+    border-radius: 999px;
+    font-size: 1.5rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .pilar h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--rg-ink);
+  }
+
+  .pilar-desc {
+    color: var(--rg-soft);
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pilar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+  }
+
+  .pilar li {
+    padding: 0.4rem 0 0.4rem 1.5rem;
+    position: relative;
+    color: var(--rg-soft);
+    font-size: 0.92rem;
+  }
+
+  .pilar li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--ok);
+    font-weight: 700;
+  }
+
+  .pilar-link a {
+    color: var(--rg-accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .pilar-link a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ── Comparativa ────────────────────────────────────────────────────── */
+  .comparativa {
+    overflow-x: auto;
+    margin-top: 2rem;
+    border: 1px solid var(--rg-line);
+    border-radius: var(--card-r);
+  }
+
+  .comparativa table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background: var(--rg-panel);
+  }
+
+  .comparativa th,
+  .comparativa td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid var(--rg-line);
+    color: var(--rg-soft);
+  }
+
+  .comparativa tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .comparativa th {
+    background: var(--rg-sup2);
+    color: var(--rg-ink);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .comparativa th:last-child,
+  .comparativa td:last-child {
+    background: var(--rg-accent-soft);
+    color: var(--rg-ink);
+  }
+
+  .comparativa td:first-child {
+    font-weight: 500;
+    color: var(--rg-ink);
+  }
+
+  /* ── FAQ ────────────────────────────────────────────────────────────── */
+  .faq {
+    background: var(--rg-sup2);
+  }
+
+  .faq-item {
+    background: var(--rg-panel);
+    border: 1px solid var(--rg-line);
+    border-radius: var(--card-r);
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .faq-item[open] {
+    border-color: color-mix(in srgb, var(--rg-accent) 45%, var(--rg-line));
+  }
+
+  .faq-item summary {
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--rg-accent);
+    transition: transform 0.2s;
+  }
+
+  .faq-item[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .faq-item summary h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--rg-ink);
+    display: inline;
+  }
+
+  .faq-item p {
+    padding: 0 1.5rem 1.25rem;
+    color: var(--rg-soft);
+    margin: 0;
+  }
+
+  /* ── CTA final: superficie sólida con el color de texto ─────────────── */
+  .cta-final {
+    background: var(--rg-ink);
+    color: var(--rg-on-ink);
+    text-align: center;
+  }
+
+  .cta-final h2 {
+    color: var(--rg-on-ink);
+  }
+
+  .cta-final p {
+    font-size: 1.1rem;
+    color: color-mix(in srgb, var(--rg-on-ink) 75%, transparent);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-final .cta-large {
+    font-size: 1.05rem;
+    padding: 1.05rem 2rem;
+    background: var(--rg-on-ink);
+    color: var(--rg-ink);
+  }
+
+  .cta-final .cta-large:hover {
+    background: var(--rg-accent);
+    color: var(--rg-on-ink);
+  }
+
+  /* ── Responsive: solo layout, el color lo pone el tema ──────────────── */
+  @media (max-width: 768px) {
+    section {
+      padding: 3.25rem 0;
+    }
+
+    .hero {
+      padding: 6.5rem 0 3rem;
+    }
+
+    .hero-stats {
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-num {
+      font-size: 1.6rem;
+    }
+
+    .pilar {
+      padding: 1.5rem;
+    }
+
+    .comparativa table {
+      font-size: 0.85rem;
+    }
+
+    .comparativa th,
+    .comparativa td {
+      padding: 0.7rem 0.8rem;
+    }
+  }
+
+  /* ── Específico de esta landing ─────────────────────────────────────── */
+  .que-es .pilares-grid {
+    margin-top: 2rem;
+  }
+
+  .pilar-link {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .para-quien a {
+    color: var(--rg-accent);
+  }
+
+  .paises .lead {
+    color: var(--rg-soft);
+    margin-bottom: 2rem;
+  }
+
+  .paises-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1rem;
+  }
+
+  .pais {
+    background: var(--rg-panel);
+    border: 1px solid var(--rg-line);
+    border-radius: var(--card-r);
+    padding: 1.25rem 1.4rem;
+  }
+
+  .pais h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--rg-ink);
+  }
+
+  .pais p {
+    font-size: 0.92rem;
+    color: var(--rg-soft);
+    line-height: 1.55;
+  }
+</style>

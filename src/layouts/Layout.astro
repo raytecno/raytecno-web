@@ -27,6 +27,11 @@
  *       seguridad, pero NO es una redirección válida para buscadores: no
  *       transmite autoridad y Google puede indexar igualmente el .com.
  *       El arreglo de verdad es un 301 en el hosting del dominio .com.
+ * - [D] (Diciembre 2026) Slot "head". Las landings pasaban su JSON-LD de
+ *       preguntas frecuentes con slot="head", pero el Layout no tenía ese
+ *       slot y Astro lo descartaba sin avisar: el FAQPage nunca llegaba al
+ *       HTML. NO pasar por aquí otro SoftwareApplication: SEO.astro ya emite
+ *       el suyo en el @graph y saldría duplicado.
  */
 import SEO from "@/components/SEO.astro";
 import Analytics from "@/components/Analytics.astro";
@@ -131,6 +136,9 @@ const htmlLang = HTML_LANG[lang] || "es";
       alternateUrls={alternateUrls}
       breadcrumbs={breadcrumbs}
     />
+    <!-- [D] JSON-LD propio de la página (p. ej. FAQPage de las landings) -->
+    <slot name="head" />
+
     <Analytics />
   </head>
 

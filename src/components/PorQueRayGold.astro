@@ -183,6 +183,19 @@ const contactUrl = getPageUrl('contacto', lang);
           {t.queEsLink}
         </a>
       </p>
+      {lang === "es" && (
+        <p class="porque-link">
+          <a href="/es/erp-joyeria"
+             data-ga="cta_click"
+             data-ga-elemento="erp_joyeria"
+             data-ga-ubicacion="home_porque">ERP para joyería</a>
+          {" · "}
+          <a href="/es/programa-gestion-joyeria"
+             data-ga="cta_click"
+             data-ga-elemento="programa_joyeria"
+             data-ga-ubicacion="home_porque">Software de gestión para joyerías</a>
+        </p>
+      )}
     </div>
 
     <div class="diferenciadores-grid">

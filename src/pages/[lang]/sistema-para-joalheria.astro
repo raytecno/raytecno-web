@@ -68,30 +68,8 @@ const faqSchema = {
   })),
 };
 
-const softwareSchema = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "RayGold",
-  "alternateName": "RayGold, sistema para joalheria",
-  "applicationCategory": "BusinessApplication",
-  "applicationSubCategory": "Sistema de gestão para joalherias",
-  "operatingSystem": "Web, Windows, Cloud",
-  "inLanguage": "pt-BR",
-  "description": "Sistema de gestão para joalherias, oficinas e fabricantes: vendas, estoque de peças únicas, controle de ouro e prata, consertos, fabricação e emissão de NF-e. Desenvolvido pela Raytecno BCN SL desde 1990.",
-  "url": PAGE_URL,
-  "areaServed": { "@type": "Country", "identifier": "BR" },
-  "author": {
-    "@type": "Organization",
-    "name": "Raytecno BCN SL",
-    "url": "https://www.raytecno.es",
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "39",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock",
-  },
-};
+// La entidad SoftwareApplication la emite SEO.astro (type="product") dentro
+// de su @graph; aquí no se declara otra para no duplicarla.
 
 // Par hreflang com a landing em espanhol.
 const alternateUrls = [
@@ -118,7 +96,6 @@ const alternateUrls = [
   alternateUrls={alternateUrls}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
-  <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} slot="head" />
 
   <article class="landing-programa-joyeria">
 

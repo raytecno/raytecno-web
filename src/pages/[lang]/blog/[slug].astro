@@ -221,6 +221,15 @@ const faqSchema = post.faq && post.faq.length > 0 ? {
       </div>
     )}
 
+    {/* Enlaces a las landings (solo castellano: las landings solo existen en /es) */}
+    {lang === "es" && (
+      <div class="container">
+        <p class="article-landings">
+          RayGold es un <a href="/es/erp-joyeria">ERP para joyería</a> con fabricación, control del oro y tiendas en un solo sistema. Si buscas algo más sencillo para tienda y taller, mira el <a href="/es/programa-gestion-joyeria">software de gestión para joyerías</a>.
+        </p>
+      </div>
+    )}
+
     {/* CTA */}
     {post.ctaEnabled && (
       <div class="container">
@@ -516,6 +525,19 @@ const faqSchema = post.faq && post.faq.length > 0 ? {
     flex-wrap: wrap;
     padding: 1.5rem 0 2rem;
     border-top: 1px solid var(--rg-line);
+  }
+
+  .article-landings {
+    font-size: 0.95rem;
+    color: var(--rg-soft);
+    padding: 0 0 2rem;
+    margin: 0;
+  }
+
+  .article-landings a {
+    color: var(--rg-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .tag {

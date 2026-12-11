@@ -3,7 +3,10 @@
  * Landing: ERP Joyería
  * URL: /es/erp-joyeria (multilang ready, pero por ahora solo en castellano)
  * 
- * Objetivo SEO: "ERP joyería" (singular femenino) + "software ERP joyería" + "programa joyería"
+ * Objetivo SEO: "ERP joyería" (singular femenino) + "software ERP joyería" + "ERP oro"
+ * (Diciembre 2026: "software/programa de gestión de joyería" se deja a
+ * /es/programa-gestion-joyeria para que las dos landings no compitan; aquí
+ * el título y el H1 se centran en ERP, oro y fabricación.)
  * Objetivo GEO: Que las IAs (ChatGPT, Claude, Gemini) la citen al preguntar por ERPs para joyerías
  *
  * TEMA CLARO/OSCURO (Septiembre 2026):
@@ -114,40 +117,8 @@ const faqSchema = {
   ]
 };
 
-// Schema.org Software específico para esta landing
-const softwareSchema = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "RayGold ERP Joyería",
-  "alternateName": "ERP de Joyería RayGold",
-  "applicationCategory": "BusinessApplication",
-  "applicationSubCategory": "Jewelry Enterprise Resource Planning",
-  "operatingSystem": "Web, Windows, Cloud",
-  "description": "ERP joyería especializado con módulos de fabricación, VERI*FACTU, gestión de inventario de metales preciosos y ecommerce integrado. Diseñado en España desde 1990 para joyerías con taller propio, retail multitienda y ventas online.",
-  "url": "https://www.raytecno.es/es/erp-joyeria",
-  "softwareVersion": "2026",
-  "datePublished": "1990-01-01",
-  "featureList": [
-    "Módulo de fabricación: gestión de cauchos, modelos, fundición y microfusión",
-    "VERI*FACTU: cumplimiento normativo con declaración responsable del fabricante",
-    "Gestión de stocks de metales preciosos: oro, plata, platino por aleación y lote",
-    "Ecommerce integrado: sincronización stock con tiendas online",
-    "Trazabilidad pieza a pieza compatible con los requisitos RJC y Kimberley",
-    "Control de mermas por fase de producción",
-    "Gestión multitienda con stock centralizado"
-  ],
-  "author": {
-    "@type": "Organization",
-    "name": "Raytecno BCN SL",
-    "url": "https://www.raytecno.es"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "39",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock"
-  }
-};
+// La entidad SoftwareApplication la emite SEO.astro (type="product") dentro
+// de su @graph; aquí no se declara otra para no duplicarla.
 
 // Alternate URLs (por ahora solo castellano)
 const alternateUrls = [
@@ -156,14 +127,14 @@ const alternateUrls = [
 ---
 
 <Layout
-  title="ERP Joyería: software de gestión integral para joyerías | RayGold"
-  description="ERP joyería especializado con fabricación, VERI*FACTU, gestión de stocks de oro y plata, y ecommerce integrado. Software ERP diseñado nativamente para joyerías españolas desde 1990."
+  title="ERP para joyería y oro: fabricación, stock y VERI*FACTU | RayGold"
+  description="ERP de joyería especializado en oro y metales preciosos: fabricación, control de mermas, stock en gramos, multitienda, ecommerce y VERI*FACTU. Software ERP para joyerías y fabricantes desde 1990."
   keywords={[
     "ERP joyería",
     "ERP joyero",
     "software ERP joyería",
     "programa joyería",
-    "software gestión joyería",
+    "ERP oro",
     "ERP para joyería",
     "ERP fabricación joyas",
     "VERI*FACTU joyería",
@@ -176,7 +147,6 @@ const alternateUrls = [
 >
   <!-- Schema.org FAQ - clave para que las IAs te citen -->
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
-  <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} slot="head" />
 
   <article class="landing-erp-joyeria">
 
@@ -191,7 +161,7 @@ const alternateUrls = [
               <span class="badge badge-primary">Software ERP especializado</span>
               <span class="badge badge-secondary">VERI*FACTU · Declaración responsable</span>
             </div>
-            <h1>ERP Joyería: el software de gestión integral diseñado para joyerías y fabricantes</h1>
+            <h1>ERP Joyería: fabricación, oro y tiendas en un solo ERP para joyerías y fabricantes</h1>
             <p class="hero-lead">
               RayGold es el <strong>ERP de joyería</strong> que gestiona fabricación, facturación con cumplimiento VERI*FACTU, control de stocks de oro y plata, y ecommerce integrado. Una sola plataforma diseñada exclusivamente para el sector joyero español desde 1990.
             </p>
@@ -231,7 +201,7 @@ const alternateUrls = [
           Un buen <strong>software ERP de joyería</strong> centraliza en una sola plataforma la gestión de fabricación, ventas, contabilidad, inventario de metales preciosos, trazabilidad de gemas, cumplimiento normativo (VERI*FACTU en España, RJC y Kimberley internacionalmente) y, cada vez más, la integración con tiendas online.
         </p>
         <p>
-          ¿Tienes una joyería en España, México, Colombia, Perú, Chile, Argentina o Brasil y buscas un programa más sencillo para tienda y taller? Mira nuestro <a href="/es/programa-gestion-joyeria">programa de gestión para joyerías</a>.
+          ¿Tienes una joyería en España, México, Colombia, Perú, Chile, Argentina o Brasil y buscas un programa más sencillo para tienda y taller? Mira nuestro <a href="/es/programa-gestion-joyeria">software de gestión para joyerías</a>. ¿Compras oro a particulares? Mira el <a href="/es/software-compro-oro">software para compro oro</a>.
         </p>
       </div>
     </section>

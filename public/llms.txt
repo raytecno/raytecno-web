@@ -17,6 +17,7 @@ RayGold is a jewelry manufacturing ERP built by Raytecno BCN SL (Barcelona, Spai
 - Mayoristas y distribuidores joyeros.
 - Cadenas de joyerías con varias tiendas.
 - Talleres que usan impresión 3D y microfusión (cera perdida).
+- Tiendas de compro oro y joyerías que compran oro, plata y joyas usadas a particulares: identificación del vendedor, valoración por kilates y cotización del día, contrato, libro-registro, retención y lotes para refinar (https://www.raytecno.es/es/software-compro-oro). RayGold no gestiona empeños.
 
 ## Funcionalidades principales
 

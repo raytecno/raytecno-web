@@ -4,7 +4,11 @@
  * URL: /es/programa-gestion-joyeria (solo castellano, una sola URL para
  * España y Latinoamérica: nunca variantes regionales de /es)
  *
- * Objetivo SEO: las búsquedas "genéricas" que no usan la palabra ERP:
+ * Objetivo SEO (Diciembre 2026, datos de Search Console): "software joyería"
+ * y "software gestión joyería" estaban en posición 31-33 porque ni el título
+ * ni el H1 llevaban la palabra "software". Ahora van delante; "programa" se
+ * mantiene en el resto de la página.
+ * Búsquedas "genéricas" que no usan la palabra ERP:
  *   "programa informático para joyería", "programa de gestión para joyerías",
  *   "software para joyería", "sistema para joyerías" (habitual en México,
  *   Chile y Argentina).
@@ -81,7 +85,7 @@ const paises = [
 // FAQ: mismo texto en el schema y en la página.
 const faqs = [
   {
-    q: "¿Qué es un programa de gestión para joyerías?",
+    q: "¿Qué es un software de gestión para joyerías?",
     a: "Es un programa informático pensado para el día a día de una joyería: ventas en tienda, stock de piezas únicas, control del oro y la plata en gramos, arreglos y encargos de clientes, fabricación en taller y facturación. A diferencia de un programa de facturación genérico, entiende que cada joya tiene un peso, una ley de metal y unas piedras concretas, y que su precio depende de la cotización del oro.",
   },
   {
@@ -116,33 +120,8 @@ const faqSchema = {
   })),
 };
 
-const softwareSchema = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "RayGold",
-  "alternateName": "RayGold, programa de gestión para joyerías",
-  "applicationCategory": "BusinessApplication",
-  "applicationSubCategory": "Software de gestión para joyerías",
-  "operatingSystem": "Web, Windows, Cloud",
-  "inLanguage": ["es", "pt-BR"],
-  "description": "Programa informático de gestión para joyerías, talleres y fabricantes: ventas, stock de piezas únicas, control de oro y plata, arreglos, fabricación y facturación electrónica. Desarrollado por Raytecno BCN SL desde 1990.",
-  "url": PAGE_URL,
-  "areaServed": ["ES", "MX", "CO", "PE", "CL", "AR", "BR"].map((c) => ({
-    "@type": "Country",
-    "identifier": c,
-  })),
-  "author": {
-    "@type": "Organization",
-    "name": "Raytecno BCN SL",
-    "url": "https://www.raytecno.es",
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "39",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock",
-  },
-};
+// La entidad SoftwareApplication la emite SEO.astro (type="product") dentro
+// de su @graph; aquí no se declara otra para no duplicarla.
 
 // Par hreflang con la landing de Brasil.
 const alternateUrls = [
@@ -152,13 +131,14 @@ const alternateUrls = [
 ---
 
 <Layout
-  title="Programa de gestión para joyerías y talleres | RayGold"
-  description="Programa informático para joyerías, talleres y fabricantes: ventas, stock, oro y plata en gramos, arreglos, fabricación y facturación electrónica. España, México, Colombia, Perú, Chile, Argentina y Brasil."
+  title="Software para joyería: programa de gestión para joyerías | RayGold"
+  description="Software de gestión para joyerías, talleres y fabricantes: ventas, stock, oro y plata en gramos, arreglos, fabricación y facturación electrónica. España, México, Colombia, Perú, Chile, Argentina y Brasil."
   keywords={[
+    "software para joyería",
+    "software de gestión para joyerías",
     "programa para joyería",
     "programa informático joyería",
     "programa de gestión para joyerías",
-    "software para joyería",
     "sistema para joyerías",
     "software joyería México",
     "software joyería Colombia",
@@ -171,7 +151,6 @@ const alternateUrls = [
   alternateUrls={alternateUrls}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
-  <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} slot="head" />
 
   <article class="landing-programa-joyeria">
 
@@ -183,9 +162,9 @@ const alternateUrls = [
             <span class="badge badge-primary">Programa de gestión para joyerías</span>
             <span class="badge badge-secondary">España y Latinoamérica</span>
           </div>
-          <h1>Programa informático de gestión para joyerías, talleres y fabricantes</h1>
+          <h1>Software de gestión para joyerías, talleres y fabricantes</h1>
           <p class="hero-lead">
-            RayGold es el <strong>programa para joyería</strong> que reúne en un solo sitio la tienda, el taller y la oficina: ventas, stock de piezas únicas, oro y plata en gramos, arreglos de clientes, fabricación y facturación electrónica. Lo usan joyerías de España, Latinoamérica y Brasil desde 1990.
+            RayGold es el <strong>software para joyería</strong> que reúne en un solo programa la tienda, el taller y la oficina: ventas, stock de piezas únicas, oro y plata en gramos, arreglos de clientes, fabricación y facturación electrónica. Lo usan joyerías de España, Latinoamérica y Brasil desde 1990.
           </p>
           <div class="hero-stats">
             <div class="stat">
@@ -212,7 +191,7 @@ const alternateUrls = [
     <!-- 2. QUÉ HACE -->
     <section class="que-es">
       <div class="container">
-        <h2>¿Qué hace un programa de gestión para joyerías?</h2>
+        <h2>¿Qué hace un software de gestión para joyerías?</h2>
         <p>
           Un <strong>programa informático para joyería</strong> tiene que entender lo que un programa de facturación genérico no entiende: que cada joya es única, que se vende por su peso y su ley de metal, que lleva piedras con su propio certificado y que su coste cambia con la cotización del oro. RayGold está hecho para eso, y no es un programa de diseño 3D: gestiona todo lo que pasa alrededor de la joya, no la dibuja.
         </p>
@@ -297,6 +276,10 @@ const alternateUrls = [
               <tr>
                 <td>Mayorista o distribuidor</td>
                 <td>Pedidos de clientes, catálogo, comerciales y CRM</td>
+              </tr>
+              <tr>
+                <td>Compro oro o joyería que compra metal</td>
+                <td>Compras a particulares, contrato, libro-registro y lotes al refinador (<a href="/es/software-compro-oro">software para compro oro</a>)</td>
               </tr>
             </tbody>
           </table>
