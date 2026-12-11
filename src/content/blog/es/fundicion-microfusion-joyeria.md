@@ -6,6 +6,8 @@ category: "Fabricación & ERP"
 tags: ["fundición", "microfusión", "cera perdida", "joyería", "ERP", "trazabilidad", "merma", "oro"]
 date: 2026-05-05
 language: "es"
+seoTitle: "Microfusión en joyería a la cera perdida: proceso y mermas"
+seoDescription: "Cómo funciona la microfusión a la cera perdida en joyería, fase a fase: caucho, ceras, revestimiento, fundición y colada. Puntos críticos de calidad, costes y mermas de oro."
 seoKeyword: "microfusión joyería ERP"
 ---
 

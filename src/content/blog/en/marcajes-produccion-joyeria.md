@@ -5,8 +5,8 @@ excerpt: "Production tracking captures shop-floor data in your jewelry workshop 
 date: 2026-06-01
 language: en
 translationGroup: "control-produccion-001"
-seoTitle: "Production tracking in jewelry | Real-time workshop control"
-seoDescription: "Production tracking captures time, weight and gold losses in your jewelry workshop in real time. Goodbye to the paper sheet. Discover how it works."
+seoTitle: "Jewelry production tracking: real-time workshop control"
+seoDescription: "Jewelry production tracking and monitoring: capture time per phase, weight and gold loss at each workstation in real time, by barcode, tablet or phone. See how it works."
 seoKeyword: "production tracking jewelry"
 seoKeywordsSecondary: "jewelry production control, jewelry production software, shop-floor data capture, gold loss control"
 category: fabricacion

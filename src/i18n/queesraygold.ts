@@ -479,9 +479,9 @@ const ca: QerTranslations = {
    ══════════════════════════════════════════════════════════════════════ */
 
 const en: QerTranslations = {
-  title: 'What is RayGold: management and manufacturing ERP for jewelry',
+  title: 'What is RayGold? Jewelry ERP software, not a CAD tool',
   description:
-    'RayGold is an ERP for jewelry manufacturers and workshops: manufacturing orders, metal loss control, fineness and weight, metal traceability and outsourcing. It is not CAD or 3D design software.',
+    'RayGold is jewelry ERP software for manufacturers and workshops, made in Barcelona since 1990: manufacturing orders, metal loss control, fineness and weight, metal traceability and outsourcing. It is not CAD or 3D design software.',
 
   h1: 'What is RayGold',
   canonico:

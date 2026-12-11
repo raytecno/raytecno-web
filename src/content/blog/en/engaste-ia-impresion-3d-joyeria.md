@@ -6,6 +6,8 @@ category: "Manufacturing & AI"
 tags: ["stone setting", "jewelry", "AI", "3D printing", "CAD", "ERP", "gem traceability"]
 date: 2026-05-05
 language: "en"
+seoTitle: "AI and 3D printing in jewelry stone setting: 2026 guide"
+seoDescription: "How AI, parametric CAD, high-resolution 3D printing and computer vision are changing stone setting in jewelry workshops in 2026, and what stays in the setter's hands."
 seoKeyword: "jewelry stone setting AI 3D"
 ---
 
